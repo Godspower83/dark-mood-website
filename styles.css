@@ -1,0 +1,91 @@
+:root {
+  --transition-duration: 0.4s;
+  --card-fade-in-delay: 0.3s;
+  
+  /* Light theme variables */
+  --bg: #ffffff;
+  --fg: #111111;
+  --card-bg: #f9f9f9;
+  --card-shadow: rgba(0,0,0,0.1);
+}
+
+html[data-theme="dark"] {
+  --bg: #121212;
+  --fg: #e0e0e0;
+  --card-bg: #1e1e1e;
+  --card-shadow: rgba(0,0,0,0.5);
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--fg);
+  transition: background-color var(--transition-duration), color var(--transition-duration);
+}
+
+.header {
+  padding: 20px;
+  text-align: center;
+}
+
+.theme-toggle {
+  padding: 8px 16px;
+  cursor: pointer;
+  background-color: transparent;
+  border: 2px solid var(--fg);
+  color: var(--fg);
+  transition: background-color var(--transition-duration), color var(--transition-duration);
+}
+
+.theme-toggle:hover {
+  background-color: var(--fg);
+  color: var(--bg);
+}
+
+.gallery {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.card {
+  background-color: var(--card-bg);
+  padding: 20px;
+  text-align: center;
+  width: 300px;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px var(--card-shadow);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp var(--transition-duration) ease-out forwards;
+}
+
+.card:nth-child(1) {
+  animation-delay: calc(var(--card-fade-in-delay) * 1);
+}
+.card:nth-child(2) {
+  animation-delay: calc(var(--card-fade-in-delay) * 2);
+}
+.card:nth-child(3) {
+  animation-delay: calc(var(--card-fade-in-delay) * 3);
+}
+
+.card img {
+  max-width: 100%;
+  border-radius: 4px;
+  transition: transform var(--transition-duration), box-shadow var(--transition-duration);
+}
+
+.card:hover img {
+  transform: scale(1.05);
+  box-shadow: 0 12px 24px var(--card-shadow);
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
